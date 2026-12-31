@@ -15,7 +15,6 @@
 | Project | What I built | Highlight |
 | --- | --- | --- |
 | [**Scalyx.ai**](https://scalyx.ai/) | RAG pipeline, agent architecture and guardrails for Clara, an AI store manager | Retailers simply ask Clara about stock and customers |
-| [**EB3**](https://ebthree.com/) | Laravel monolith migrated to a React SPA, plus a document automation engine | Page load cut from 4.8s to 1.1s, signups up 38% |
 | **Curricula** | AI education platform with a curriculum-aligned assignment agent | 6-stage AI question extraction |
 | **Pointr Solutions** | Multi-tenant livestock analytics with slaughter forecasting | 100K+ records a day, 18–22% higher batch profitability |
 | [**Trampoline.ai**](https://trampoline.ai/) | AI task automation with RFP and proposal support | Built from architecture through implementation |
