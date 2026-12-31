@@ -18,7 +18,7 @@ import {
 export const profile = {
   name: 'Ahmad Raza Saleem',
   title: 'Lead AI Product Engineer',
-  email: 'ahmraz125@gmail.com',
+  email: 'ahmrazsal7@gmail.com',
   phone: '+92 328 5523691',
   location: 'Gujranwala, Punjab, Pakistan',
   linkedin: 'https://www.linkedin.com/in/raza-dev',

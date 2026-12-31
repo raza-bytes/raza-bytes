@@ -40,7 +40,7 @@ export function About() {
               <source srcSet="/ahmad-raza.webp" type="image/webp" />
               <img src="/ahmad-raza.jpg" width={720} height={800} loading="lazy" alt="Ahmad Raza Saleem, wearing glasses and a grey waistcoat" className="rounded-2xl border border-line" />
             </picture>
-            <p className="card absolute -right-6 -bottom-4 flex items-center gap-2 px-3 py-2 text-sm"><LuMapPin className="text-primary" />Gujranwala, Pakistan</p>
+            <p className="card absolute -right-6 -bottom-4 flex items-center gap-2 px-3 py-2 text-sm"><LuMapPin className="text-primary" />{profile.location}</p>
           </div>
           <h3 className="mt-12 font-display text-2xl font-bold">My Journey</h3>
           <div className="mt-4 space-y-4 text-muted">
@@ -75,7 +75,6 @@ export function About() {
             <li key={h} className="flex gap-3 text-sm text-muted"><span className="mt-2 size-1.5 shrink-0 rounded-full bg-primary" />{h}</li>
           ))}
         </ul>
-        <p className="sr-only">Based in {profile.location}</p>
       </Reveal>
     </section>
   )

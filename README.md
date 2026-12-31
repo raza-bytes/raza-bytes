@@ -2,7 +2,7 @@
 
 **Lead AI Product Engineer** in Gujranwala, Punjab, Pakistan. I build RAG pipelines, AI agents and multi-tenant SaaS platforms, from the data model to deployment.
 
-[LinkedIn](https://www.linkedin.com/in/raza-dev) · [Email](mailto:ahmraz125@gmail.com) · [CV](public/Ahmad_Raza_Saleem_AI_Engineer_CV.pdf)
+[Portfolio](https://raza-bytes.vercel.app/) · [LinkedIn](https://www.linkedin.com/in/raza-dev) · [Email](mailto:ahmrazsal7@gmail.com) · [CV](public/Ahmad_Raza_Saleem_AI_Engineer_CV.pdf)
 
 ## About this repository
 
@@ -18,6 +18,7 @@ npm run preview  # serve the production build
 - Content (projects, skills, timeline, contact details): `src/data.ts`
 - Colours and animations: `src/index.css`
 - Photo, CV and social preview image: `public/`
+- CV source: `cv/cv.html` (print to PDF from Chrome, then replace the file in `public/`)
 
 ### Deploying to Vercel
 
