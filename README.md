@@ -25,4 +25,4 @@ Import the repository in Vercel and deploy. `vercel.json` holds the settings, an
 
 ### Contact form
 
-Set `VITE_WEB3FORMS_KEY` in Vercel to a free [Web3Forms](https://web3forms.com) access key and redeploy. Messages then arrive by email. Without the key, the form opens the visitor's email app.
+Messages are delivered by [Web3Forms](https://web3forms.com). Its access key is public by design and set in `src/components/Contact.tsx`. Set `VITE_WEB3FORMS_KEY` to use a different key, or to an empty value to open the visitor's email app instead.

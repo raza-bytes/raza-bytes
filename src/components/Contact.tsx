@@ -16,7 +16,7 @@ const social = [
 const badge = 'grid size-9 shrink-0 place-items-center rounded-lg bg-primary/15 text-primary'
 
 // Web3Forms access keys are public by design: they only allow sending to the key owner's inbox.
-const formKey = import.meta.env.VITE_WEB3FORMS_KEY as string | undefined
+const formKey: string = import.meta.env.VITE_WEB3FORMS_KEY ?? '2342f681-7d65-4b1f-abab-052bf59c0dc9'
 
 function CopyEmail() {
   const [copied, setCopied] = useState(false)
