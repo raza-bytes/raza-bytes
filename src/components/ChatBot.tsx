@@ -24,6 +24,8 @@ const rules: [RegExp, string][] = [
   [/front ?end|react|next/i, `Frontend: ${list('Frontend')}.`],
   [/back ?end|api|node|python/i, `Backend: ${list('Backend')}.`],
   [/cloud|devops|aws|docker|deploy/i, `Cloud and DevOps: ${list('Cloud & DevOps')}.`],
+  [/architect|system design/i, `Architecture: ${list('Architecture')}.`],
+  [/data|sql|postgres|etl/i, `Data: ${list('Data')}.`],
   [/skill|stack|tech/i, `Main areas: ${skillGroups.join(', ')}. Ask about one for details.`],
   [/\b(who are you|bot|robot|real)\b/i, "I'm a small scripted bot, not a language model. My answers come straight from Ahmad's CV."],
   [/\b(hi|hello|hey|salam|assalam)/i, "Hello! Ask me about Ahmad's projects, skills or experience."],

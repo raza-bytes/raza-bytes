@@ -2,10 +2,11 @@ import type { IconType } from 'react-icons'
 import { FaAws } from 'react-icons/fa6'
 import {
   LuBinary, LuBot, LuBoxes, LuBrainCircuit, LuCable, LuDatabaseZap, LuFileCode, LuLayers, LuNetwork,
-  LuPlug, LuRefreshCw, LuSearch, LuSparkles, LuTerminal, LuWorkflow,
+  LuBlocks, LuClipboardList, LuCloud, LuCpu, LuDatabase, LuGauge, LuPlug, LuRefreshCw, LuRepeat, LuRocket, LuRoute,
+  LuShieldCheck, LuShuffle, LuUsers, LuWandSparkles, LuWebhook, LuSearch, LuSparkles, LuTerminal, LuWorkflow,
 } from 'react-icons/lu'
 import {
-  SiClaude, SiContentful, SiDjango, SiDocker, SiExpress, SiGraphql, SiHubspot, SiJavascript, SiLangchain, SiLaravel,
+  SiClaude, SiContentful, SiCss, SiGit, SiGithub, SiHtml5, SiVite, SiDjango, SiDocker, SiExpress, SiGraphql, SiHubspot, SiJavascript, SiLangchain, SiLaravel,
   SiMongodb, SiNextdotjs, SiNginx, SiNodedotjs, SiPayloadcms, SiPostgresql, SiPython, SiReact, SiReactquery,
   SiRedis, SiRedux, SiSanity, SiStrapi, SiSupabase, SiTailwindcss, SiTypescript, SiVercel,
 } from 'react-icons/si'
@@ -67,8 +68,8 @@ export const timeline = [
 
 export type Skill = { name: string; group: string; icon: IconType; color?: string; core?: boolean }
 
-const AI = 'AI & Agents', BE = 'Backend', FE = 'Frontend', DB = 'Data', OPS = 'Cloud & DevOps', CMS = 'CMS', DEV = 'AI Tooling'
-export const skillGroups = [AI, BE, FE, DB, OPS, CMS, DEV]
+const AI = 'AI & Agents', BE = 'Backend', FE = 'Frontend', DB = 'Data', OPS = 'Cloud & DevOps', ARCH = 'Architecture', CMS = 'CMS', DEV = 'AI Tooling'
+export const skillGroups = [AI, BE, FE, DB, OPS, ARCH, CMS, DEV]
 
 /** Icons without a colour use the theme's text colour, so they stay visible in both themes. */
 export const skills: Skill[] = [
@@ -81,6 +82,9 @@ export const skills: Skill[] = [
   { name: 'Embeddings', group: AI, icon: LuBinary },
   { name: 'Vector Search', group: AI, icon: LuSearch },
   { name: 'Workflow Automation', group: AI, icon: LuWorkflow },
+  { name: 'LLM Integration', group: AI, icon: LuCpu },
+  { name: 'Agentic Workflows', group: AI, icon: LuRepeat },
+  { name: 'AI Guardrails', group: AI, icon: LuShieldCheck },
   { name: 'Node.js', group: BE, icon: SiNodedotjs, color: '#5fa04e', core: true },
   { name: 'Python', group: BE, icon: SiPython, color: '#4b8bbe', core: true },
   { name: 'Express.js', group: BE, icon: SiExpress },
@@ -90,6 +94,7 @@ export const skills: Skill[] = [
   { name: 'WebSockets', group: BE, icon: LuCable },
   { name: 'Microservices', group: BE, icon: LuBoxes },
   { name: 'Inngest', group: BE, icon: LuRefreshCw },
+  { name: 'REST APIs', group: BE, icon: LuWebhook },
   { name: 'React', group: FE, icon: SiReact, color: '#22b8dd', core: true },
   { name: 'Next.js', group: FE, icon: SiNextdotjs, core: true },
   { name: 'TypeScript', group: FE, icon: SiTypescript, color: '#3178c6', core: true },
@@ -97,17 +102,31 @@ export const skills: Skill[] = [
   { name: 'TanStack Query', group: FE, icon: SiReactquery, color: '#ff4154' },
   { name: 'Tailwind CSS', group: FE, icon: SiTailwindcss, color: '#06b6d4' },
   { name: 'Redux Toolkit', group: FE, icon: SiRedux, color: '#8a5cd0' },
+  { name: 'HTML5', group: FE, icon: SiHtml5, color: '#e34f26' },
+  { name: 'CSS3', group: FE, icon: SiCss, color: '#8a5cd0' },
+  { name: 'Vite', group: FE, icon: SiVite, color: '#8b7bff' },
   { name: 'PostgreSQL', group: DB, icon: SiPostgresql, color: '#5a8fd0', core: true },
   { name: 'pgvector', group: DB, icon: LuDatabaseZap },
   { name: 'Supabase', group: DB, icon: SiSupabase, color: '#2fb67c', core: true },
   { name: 'MongoDB', group: DB, icon: SiMongodb, color: '#47a248' },
   { name: 'Redis', group: DB, icon: SiRedis, color: '#ff4438' },
   { name: 'Multi-Tenant Modeling', group: DB, icon: LuLayers },
+  { name: 'Vector Databases', group: DB, icon: LuDatabase },
+  { name: 'Data Pipelines', group: DB, icon: LuRoute },
+  { name: 'ETL', group: DB, icon: LuShuffle },
+  { name: 'Database Optimization', group: DB, icon: LuGauge },
   { name: 'AWS', group: OPS, icon: FaAws, color: '#f09000' },
   { name: 'Docker', group: OPS, icon: SiDocker, color: '#2496ed' },
   { name: 'Nginx', group: OPS, icon: SiNginx, color: '#009639' },
   { name: 'CI/CD', group: OPS, icon: LuRefreshCw },
   { name: 'Vercel', group: OPS, icon: SiVercel },
+  { name: 'Git', group: OPS, icon: SiGit, color: '#f05032' },
+  { name: 'GitHub', group: OPS, icon: SiGithub },
+  { name: 'Deployment Architecture', group: OPS, icon: LuRocket },
+  { name: 'System Design', group: ARCH, icon: LuBlocks },
+  { name: 'SaaS Architecture', group: ARCH, icon: LuCloud },
+  { name: 'Multi-Tenant Systems', group: ARCH, icon: LuUsers },
+  { name: 'API & Integration Architecture', group: ARCH, icon: LuPlug },
   { name: 'Sanity', group: CMS, icon: SiSanity, color: '#f36458' },
   { name: 'Payload CMS', group: CMS, icon: SiPayloadcms },
   { name: 'Strapi', group: CMS, icon: SiStrapi, color: '#7b79ff' },
@@ -116,6 +135,8 @@ export const skills: Skill[] = [
   { name: 'Claude Code', group: DEV, icon: LuTerminal },
   { name: 'Cursor', group: DEV, icon: LuFileCode },
   { name: 'Codex', group: DEV, icon: LuPlug },
+  { name: 'Agentic Development', group: DEV, icon: LuWandSparkles },
+  { name: 'Spec-Driven Engineering', group: DEV, icon: LuClipboardList },
 ]
 
 export type Art = 'chat' | 'speed' | 'forecast' | 'stages' | 'triage' | 'docs'

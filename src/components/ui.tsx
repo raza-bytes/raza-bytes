@@ -51,10 +51,10 @@ export function Divider() {
 
 export function Filters({ options, value, onChange, label }: { options: { name: string; count: number }[]; value: string; onChange: (v: string) => void; label: string }) {
   return (
-    <div role="group" aria-label={label} className="mb-10 flex flex-wrap justify-center gap-2">
+    <div role="group" aria-label={label} className="mb-10 flex flex-wrap justify-center gap-1.5">
       {options.map((o) => (
         <button key={o.name} type="button" aria-pressed={value === o.name} onClick={() => onChange(o.name)}
-          className={`rounded-lg border px-3.5 py-2 text-sm font-medium transition ${value === o.name ? 'border-primary bg-primary text-on-primary' : 'border-line hover:border-primary'}`}>
+          className={`rounded-lg border px-3 py-2 text-sm font-medium transition ${value === o.name ? 'border-primary bg-primary text-on-primary' : 'border-line hover:border-primary'}`}>
           {o.name} <span className="ml-1 text-xs">{o.count}</span>
         </button>
       ))}
