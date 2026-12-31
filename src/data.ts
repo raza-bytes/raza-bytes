@@ -21,7 +21,7 @@ export const profile = {
   email: 'ahmrazsal7@gmail.com',
   phone: '+92 328 5523691',
   location: 'Gujranwala, Punjab, Pakistan',
-  linkedin: 'https://www.linkedin.com/in/raza-dev',
+  linkedin: 'https://www.linkedin.com/in/raza-bytes',
   github: 'https://github.com/raza-bytes',
   cv: '/Ahmad_Raza_Saleem_AI_Engineer_CV.pdf',
   roles: ['Lead AI Product Engineer', 'Full Stack Engineer', 'AI Systems Architect', 'Agent & RAG Builder'],
