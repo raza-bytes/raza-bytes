@@ -7,7 +7,7 @@ type Message = { from: 'bot' | 'user'; text: string }
 
 const list = (group: string) => skills.filter((s) => s.group === group).map((s) => s.name).join(', ')
 
-/** Scripted answers taken from the CV. The first rule that matches wins. */
+/** Scripted answers taken from the portfolio data. The first rule that matches wins. */
 const rules: [RegExp, string][] = [
   ...projects.map((p): [RegExp, string] => [
     new RegExp(`\\b${p.name.split(/[ .]/)[0]}\\b`, 'i'),
@@ -26,11 +26,17 @@ const rules: [RegExp, string][] = [
   [/cloud|devops|aws|docker|deploy/i, `Cloud and DevOps: ${list('Cloud & DevOps')}.`],
   [/architect|system design/i, `Architecture: ${list('Architecture')}.`],
   [/data|sql|postgres|etl/i, `Data: ${list('Data')}.`],
+  [/test|\btools?\b/i, `Testing and tools: ${list('Testing & Tools')}.`],
   [/skill|stack|tech/i, `Main areas: ${skillGroups.join(', ')}. Ask about one for details.`],
-  [/\b(who are you|bot|robot|real)\b/i, "I'm a small scripted bot, not a language model. My answers come straight from Ahmad's CV."],
+  [/\b(who are you|bot|robot|real)\b/i, "I'm a small scripted bot, not a language model. My answers were written from Ahmad's portfolio."],
   [/\b(hi|hello|hey|salam|assalam)/i, "Hello! Ask me about Ahmad's projects, skills or experience."],
 ]
-const answer = (q: string) => rules.find(([re]) => re.test(q))?.[1] ?? `I don't have an answer for that. Try projects, skills or experience, or email ${profile.email}.`
+const named = (q: string) => {
+  const text = ` ${q.toLowerCase().replace(/[?!,;]|\.(?=\s|$)/g, ' ')} `
+  const hit = skills.filter((s) => text.includes(` ${s.name.toLowerCase()} `)).sort((a, b) => b.name.length - a.name.length)[0]
+  return hit && `Yes, ${hit.name} is in Ahmad's stack, under ${hit.group}.`
+}
+const answer = (q: string) => named(q) ?? rules.find(([re]) => re.test(q))?.[1] ?? `I don't have an answer for that. Try projects, skills or experience, or email ${profile.email}.`
 
 const suggestions = ['AI skills', 'Projects', 'Experience', 'Contact']
 
@@ -63,7 +69,7 @@ export function ChatBot() {
         <div role="dialog" aria-label="Chat with Byte" className="card absolute right-0 bottom-16 flex h-[min(30rem,70svh)] w-[min(22rem,calc(100vw-2rem))] flex-col overflow-hidden shadow-2xl">
           <div className="flex items-center gap-3 border-b border-line p-4">
             <BotHead className="size-8 text-primary" />
-            <div className="mr-auto"><p className="font-display font-bold">Byte</p><p className="text-xs text-muted">Scripted answers from my CV</p></div>
+            <div className="mr-auto"><p className="font-display font-bold">Byte</p><p className="text-xs text-muted">Scripted answers about my work</p></div>
             <button type="button" className="icon-btn" onClick={close} aria-label="Close chat"><LuX /></button>
           </div>
           <div ref={log} role="log" aria-live="polite" className="flex-1 space-y-3 overflow-y-auto p-4">
