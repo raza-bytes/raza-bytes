@@ -22,3 +22,7 @@ npm run preview  # serve the production build
 ### Deploying to Vercel
 
 Import the repository in Vercel and deploy. `vercel.json` holds the settings, and no environment variables are required. Set `SITE_URL` only if social previews should use a domain other than the Vercel production domain.
+
+### Contact form
+
+Set `VITE_WEB3FORMS_KEY` in Vercel to a free [Web3Forms](https://web3forms.com) access key and redeploy. Messages then arrive by email. Without the key, the form opens the visitor's email app.

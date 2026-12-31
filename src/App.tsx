@@ -1,5 +1,6 @@
 import { LuArrowUp } from 'react-icons/lu'
 import { About } from './components/About'
+import { AgentDemo } from './components/AgentDemo'
 import { ChatBot } from './components/ChatBot'
 import { Contact } from './components/Contact'
 import { Hero, Socials } from './components/Hero'
@@ -51,6 +52,8 @@ export default function App() {
         <About />
         <Divider />
         <Skills />
+        <Divider />
+        <AgentDemo />
         <Divider />
         <Projects />
         <Divider />

@@ -1,6 +1,6 @@
-import type { SubmitEvent } from 'react'
+import { useState, type SubmitEvent } from 'react'
 import { FaGithub, FaLinkedinIn } from 'react-icons/fa6'
-import { LuArrowUpRight, LuMail, LuMapPin, LuPhone, LuSend } from 'react-icons/lu'
+import { LuArrowUpRight, LuCheck, LuCopy, LuMail, LuMapPin, LuPhone, LuSend } from 'react-icons/lu'
 import { profile } from '../data'
 import { Reveal, SectionHeader } from './ui'
 
@@ -15,11 +15,50 @@ const social = [
 ]
 const badge = 'grid size-9 shrink-0 place-items-center rounded-lg bg-primary/15 text-primary'
 
+// Web3Forms access keys are public by design: they only allow sending to the key owner's inbox.
+const formKey = import.meta.env.VITE_WEB3FORMS_KEY as string | undefined
+
+function CopyEmail() {
+  const [copied, setCopied] = useState(false)
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(profile.email)
+      setCopied(true)
+      setTimeout(() => setCopied(false), 2000)
+    } catch { /* clipboard blocked: the address is still visible and linked */ }
+  }
+  return (
+    <button type="button" onClick={copy} className="icon-btn ml-auto shrink-0" aria-label={copied ? 'Email copied' : 'Copy email address'}>
+      {copied ? <LuCheck className="text-primary" /> : <LuCopy />}
+    </button>
+  )
+}
+
 export function Contact() {
-  // There is no server: the form hands a filled-in message to the visitor's email app.
-  const send = (e: SubmitEvent<HTMLFormElement>) => {
+  const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'failed'>('idle')
+
+  const send = async (e: SubmitEvent<HTMLFormElement>) => {
     e.preventDefault()
-    const f = new FormData(e.currentTarget)
+    const form = e.currentTarget
+    const f = new FormData(form)
+    if (formKey) {
+      setStatus('sending')
+      try {
+        const res = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({ ...Object.fromEntries(f), access_key: formKey, from_name: 'Portfolio website' }),
+        })
+        const result = await res.json()
+        if (!res.ok || !result.success) throw new Error(result.message)
+        form.reset()
+        setStatus('sent')
+      } catch {
+        setStatus('failed')
+      }
+      return
+    }
+    // Without a key, hand the filled-in message to the visitor's email app.
     const body = `${f.get('message')}\n\n${f.get('name')}\n${f.get('email')}`
     location.href = `mailto:${profile.email}?subject=${encodeURIComponent(String(f.get('subject')))}&body=${encodeURIComponent(body)}`
   }
@@ -36,8 +75,13 @@ export function Contact() {
           <label className="text-sm font-medium sm:col-span-2">Subject<input className="field" name="subject" required placeholder="What's this about?" /></label>
           <label className="text-sm font-medium sm:col-span-2">Message<textarea className="field resize-y" name="message" rows={6} required placeholder="Tell me about your project" /></label>
           <div className="flex flex-wrap items-center gap-4 sm:col-span-2">
-            <button className="btn btn-primary"><LuSend /> Send Message</button>
-            <p className="text-sm text-muted">Opens in your email app, ready to send.</p>
+            {formKey && <input type="checkbox" name="botcheck" className="hidden" tabIndex={-1} aria-hidden="true" />}
+            <button className="btn btn-primary disabled:opacity-60" disabled={status === 'sending'}><LuSend /> {status === 'sending' ? 'Sending' : 'Send Message'}</button>
+            <p role="status" className="text-sm text-muted">
+              {!formKey && 'Opens in your email app, ready to send.'}
+              {status === 'sent' && 'Message sent. I’ll reply by email.'}
+              {status === 'failed' && `That didn’t send. Please email ${profile.email} instead.`}
+            </p>
           </div>
         </form>
         <div className="space-y-6">
@@ -48,6 +92,7 @@ export function Contact() {
                 <li key={label} className="flex items-center gap-3">
                   <span className={badge}><Icon /></span>
                   <div className="min-w-0 text-sm"><p className="text-muted">{label}</p>{href ? <a className="font-medium wrap-anywhere hover:text-primary" href={href}>{value}</a> : <p className="font-medium">{value}</p>}</div>
+                  {label === 'Email' && <CopyEmail />}
                 </li>
               ))}
             </ul>
